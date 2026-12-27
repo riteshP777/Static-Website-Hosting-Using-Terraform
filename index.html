@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ritesh Pawar | DevOps & Cloud Engineer</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#home" class="logo">
+            <span class="bracket">[</span><span class="logo-text">RITESH</span><span class="slash">/</span><span>devops</span><span class="bracket">]</span>
+        </a>
+        
+        <div class="nav-container">
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#pipeline">Pipeline</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#terminal">Terminal</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <button class="terminal-trigger-btn" onclick="scrollToTerminal()">
+                <i class="fa-solid fa-terminal"></i> CLI Mode
+            </button>
+
+            <div class="system-status">
+                <span class="status-pulse"></span>
+                <span>SYSTEMS: ACTIVE</span>
+            </div>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="hero-subtitle">// INFRASTRUCTURE AS CODE</span>
+            <h1>Ritesh Pawar<br><span class="gradient-text">DevOps & Cloud Engineer</span></h1>
+            <p>I automate system operations, construct robust CI/CD pipelines, and design highly scalable, containerized cloud infrastructure. Bridging the gap between code development and system stability.</p>
+            
+            <div class="hero-buttons">
+                <a href="#pipeline" class="btn btn-primary">
+                    <i class="fa-solid fa-play"></i> Trigger Pipeline
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <i class="fa-solid fa-ticket"></i> Open Ticket
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-val">99.99<span class="accent">%</span></div>
+                    <div class="stat-lbl">Uptime SLA</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-val">1.2K<span class="accent">+</span></div>
+                    <div class="stat-lbl">Prod Deploys</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-val">&lt; 45ms</div>
+                    <div class="stat-lbl">Latency Response</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <div class="terminal-buttons">
+                        <span class="term-btn red"></span>
+                        <span class="term-btn yellow"></span>
+                        <span class="term-btn green"></span>
+                    </div>
+                    <div class="terminal-title">server-stats.json</div>
+                    <div style="width: 35px;"></div>
+                </div>
+                <div class="terminal-body" id="hero-terminal-body">
+                    <!-- Typing simulation or system status will go here -->
+                    <p><span class="comment">// Querying infrastructure state...</span></p>
+                    <p class="command">ritesh@production-node:~$ neofetch --operator</p>
+                    <div style="display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.8rem;">
+                        <img src="profile.png" alt="Ritesh Pawar" style="width: 100px; height: 100px; border-radius: 50%; border: 2px solid var(--accent-cyan); box-shadow: 0 0 15px rgba(0, 242, 254, 0.3); object-fit: cover;">
+                        <div>
+                            <p><span class="keyword">user</span>: "riteshP777"</p>
+                            <p><span class="keyword">role</span>: "DevOps"</p>
+                            <p><span class="keyword">host</span>: "aws-eks-prod-cluster-01"</p>
+                            <p><span class="keyword">os</span>: "Linux Ubuntu 22.04 LTS"</p>
+                            <p><span class="keyword">env</span>: "Docker / K8s / Terraform"</p>
+                            <p><span class="keyword">status</span>: <span class="success">"ONLINE"</span></p>
+                        </div>
+                    </div>
+                    <p class="output" style="margin-top: 1rem;">ritesh@production-node:~$ <span class="terminal-cursor"></span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pipeline Simulation Section -->
+    <section id="pipeline" class="pipeline-section sec-pad">
+        <div class="section-header">
+            <span class="section-subtitle">// DISPATCH & DEPLOYMENT</span>
+            <h2 class="section-title">Automated CI/CD Orchestration</h2>
+        </div>
+
+        <div class="pipeline-container">
+            <div class="pipeline-controls">
+                <div class="pipeline-desc">
+                    Status: <strong id="pipeline-status-text">Idle</strong> | Deploy target: <strong>eks-prod-namespace-west</strong>
+                </div>
+                <button class="pipeline-btn" id="pipeline-trigger-btn" onclick="startPipelineSimulation()">
+                    <i class="fa-solid fa-play"></i> Trigger Pipeline Run
+                </button>
+            </div>
+
+            <!-- Pipeline Nodes -->
+            <div class="pipeline-diagram">
+                <div class="pipeline-node" id="node-commit">
+                    <div class="node-icon-wrapper">
+                        <i class="fa-solid fa-code-commit"></i>
+                    </div>
+                    <h4>Commit</h4>
+                    <span class="node-tech">Git / Hook</span>
+                </div>
+                
+                <div class="pipeline-node" id="node-build">
+                    <div class="node-icon-wrapper">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <h4>Build</h4>
+                    <span class="node-tech">Docker / Kaniko</span>
+                </div>
+                
+                <div class="pipeline-node" id="node-test">
+                    <div class="node-icon-wrapper">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4>Sec & Test</h4>
+                    <span class="node-tech">SonarQube / Jest</span>
+                </div>
+                
+                <div class="pipeline-node" id="node-deploy">
+                    <div class="node-icon-wrapper">
+                        <i class="fa-solid fa-dharmachakra"></i>
+                    </div>
+                    <h4>Deploy</h4>
+                    <span class="node-tech">Helm / K8s</span>
+                </div>
+                
+                <div class="pipeline-node" id="node-monitor">
+                    <div class="node-icon-wrapper">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h4>Monitor</h4>
+                    <span class="node-tech">Prometheus</span>
+                </div>
+            </div>
+
+            <!-- Pipeline Live Output Logs -->
+            <div class="pipeline-logs" id="pipeline-logs-box">
+                <div class="log-line">
+                    <span class="log-time">[19:42:01]</span>
+                    <span class="log-text info">System ready. Waiting for runner input...</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="sec-pad">
+        <div class="section-header">
+            <span class="section-subtitle">// THE STACK</span>
+            <h2 class="section-title">DevOps & Cloud Core Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+            <!-- Provisioning -->
+            <div class="skills-category">
+                <div class="skills-category-header">
+                    <i class="fa-solid fa-server"></i>
+                    <h3>Provisioning & IaC</h3>
+                </div>
+                <div class="skills-list">
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Terraform</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-percentage="90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Ansible</span>
+                            <span class="skill-percentage">82%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-percentage="82%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">AWS / Cloud Infrastructures</span>
+                            <span class="skill-percentage">88%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-percentage="88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Linux System Administration</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-percentage="85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orchestration -->
+            <div class="skills-category">
+                <div class="skills-category-header">
+                    <i class="fa-solid fa-dharmachakra"></i>
+                    <h3>Containers & Orchestration</h3>
+                </div>
+                <div class="skills-list">
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Docker</span>
+                            <span class="skill-percentage">92%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-percentage="92%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Kubernetes</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-percentage="85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Helm</span>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-percentage="80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Istio / Service Mesh</span>
+                            <span class="skill-percentage">70%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-percentage="70%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CI/CD -->
+            <div class="skills-category">
+                <div class="skills-category-header">
+                    <i class="fa-solid fa-code-merge"></i>
+                    <h3>Continuous Delivery</h3>
+                </div>
+                <div class="skills-list">
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">GitHub Actions / Gitlab CI</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-percentage="90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">ArgoCD (GitOps)</span>
+                            <span class="skill-percentage">83%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-percentage="83%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Jenkins / Pipelines</span>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-percentage="80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Artifact Management (Nexus/ECR)</span>
+                            <span class="skill-percentage">78%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-percentage="78%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Observability -->
+            <div class="skills-category">
+                <div class="skills-category-header">
+                    <i class="fa-solid fa-chart-area"></i>
+                    <h3>Observability & Scripting</h3>
+                </div>
+                <div class="skills-list">
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Prometheus & Grafana</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-percentage="85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Python / Bash Scripting</span>
+                            <span class="skill-percentage">88%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-percentage="88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">ELK Stack / Elasticsearch</span>
+                            <span class="skill-percentage">75%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-percentage="75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Golang / API Integration</span>
+                            <span class="skill-percentage">72%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-percentage="72%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section sec-pad">
+        <div class="section-header">
+            <span class="section-subtitle">// PROD DEPLOYMENTS</span>
+            <h2 class="section-title">DevOps Case Studies</h2>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div class="project-img-container">
+                    <div class="project-flow">
+                        <div class="flow-node">
+                            <i class="fa-brands fa-git-alt"></i> Git Repo
+                        </div>
+                        <div class="flow-arrow"></div>
+                        <div class="flow-node">
+                            <i class="fa-solid fa-arrows-spin"></i> ArgoCD
+                        </div>
+                        <div class="flow-arrow"></div>
+                        <div class="flow-node">
+                            <i class="fa-solid fa-dharmachakra"></i> EKS Cluster
+                        </div>
+                    </div>
+                    <span class="project-badge">AWS EKS</span>
+                </div>
+                <div class="project-body">
+                    <h3 class="project-title">Multi-Region Kubernetes GitOps</h3>
+                    <p class="project-desc">Provisioned highly available EKS clusters across US and EU zones using Terraform, incorporating ArgoCD for continuous git-to-cluster synchronizations and Helm charts for application versioning.</p>
+                    <div class="project-tags">
+                        <span>Terraform</span>
+                        <span>AWS EKS</span>
+                        <span>ArgoCD</span>
+                        <span>Helm</span>
+                        <span>IAM Roles</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/riteshP777" class="project-link" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github"></i> Source
+                        </a>
+                        <a href="#" class="project-link">
+                            <i class="fa-solid fa-file-invoice"></i> Case Study
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div class="project-img-container">
+                    <div class="project-flow">
+                        <div class="flow-node">
+                            <i class="fa-brands fa-github"></i> CI Action
+                        </div>
+                        <div class="flow-arrow"></div>
+                        <div class="flow-node">
+                            <i class="fa-brands fa-docker"></i> Registry
+                        </div>
+                        <div class="flow-arrow"></div>
+                        <div class="flow-node">
+                            <i class="fa-solid fa-server"></i> Blue/Green
+                        </div>
+                    </div>
+                    <span class="project-badge">Zero-Downtime</span>
+                </div>
+                <div class="project-body">
+                    <h3 class="project-title">Zero-Downtime Blue-Green Pipeline</h3>
+                    <p class="project-desc">Designed an automated release pipeline utilizing GitHub Actions, pushing validated Docker images to AWS ECR and managing zero-downtime microservice updates with Nginx routing changes.</p>
+                    <div class="project-tags">
+                        <span>GitHub Actions</span>
+                        <span>Docker</span>
+                        <span>Nginx</span>
+                        <span>Ansible</span>
+                        <span>ECR</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/riteshP777" class="project-link" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github"></i> Source
+                        </a>
+                        <a href="#" class="project-link">
+                            <i class="fa-solid fa-file-invoice"></i> Case Study
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <div class="project-img-container">
+                    <div class="project-flow">
+                        <div class="flow-node">
+                            <i class="fa-solid fa-chart-line"></i> Node Metrics
+                        </div>
+                        <div class="flow-arrow"></div>
+                        <div class="flow-node">
+                            <i class="fa-solid fa-database"></i> Prometheus
+                        </div>
+                        <div class="flow-arrow"></div>
+                        <div class="flow-node">
+                            <i class="fa-solid fa-chart-pie"></i> Grafana
+                        </div>
+                    </div>
+                    <span class="project-badge">Telemetry</span>
+                </div>
+                <div class="project-body">
+                    <h3 class="project-title">Enterprise Observability Architecture</h3>
+                    <p class="project-desc">Engineered central logging and monitoring for over 50 distributed node instances, utilizing Prometheus Agent scrapers, Grafana visual dashboards, and custom AlertManager rules linked to instant-message incident hooks.</p>
+                    <div class="project-tags">
+                        <span>Prometheus</span>
+                        <span>Grafana</span>
+                        <span>NodeExporter</span>
+                        <span>AlertManager</span>
+                        <span>Python APIs</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/riteshP777" class="project-link" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github"></i> Source
+                        </a>
+                        <a href="#" class="project-link">
+                            <i class="fa-solid fa-file-invoice"></i> Case Study
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terminal Section -->
+    <section id="terminal" class="terminal-section sec-pad">
+        <div class="section-header">
+            <span class="section-subtitle">// CONTROL PORTAL</span>
+            <h2 class="section-title">Interactive Cloud Terminal</h2>
+        </div>
+
+        <div class="console-container">
+            <div class="console-header">
+                <div class="console-header-left">
+                    <div class="console-window-dot"></div>
+                    <div class="console-title">guest@ritesh-devops-cli: ~</div>
+                </div>
+                <div class="console-title" id="terminal-clock">00:00:00 UTC</div>
+            </div>
+            
+            <div class="console-body" id="console-body" onclick="focusConsoleInput()">
+                <div class="console-output" id="console-output">
+                    <div>Welcome to Ritesh's Cloud Console [v1.4.2].</div>
+                    <div>Authorized node connection established. Systems nominal.</div>
+                    <div style="color: #6b7280; margin-bottom: 0.8rem;">Type 'help' to print list of command options.</div>
+                </div>
+                
+                <div class="console-input-line">
+                    <span class="console-prompt">guest@ritesh-devops-cli:~$</span>
+                    <input type="text" class="console-input" id="console-input" autofocus autocomplete="off" spellcheck="false" onkeydown="handleConsoleInput(event)">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form styled as Incident Ticket -->
+    <section id="contact" class="sec-pad">
+        <div class="section-header">
+            <span class="section-subtitle">// DISPATCH SLAS</span>
+            <h2 class="section-title">Create Incident Ticket</h2>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div>
+                    <h3 class="contact-info-title">System Interconnections</h3>
+                    <p class="contact-info-desc">If you have a server downtime issue, a project you need automated, or a role you are looking to fill, open an incident report. My SLA response target is &lt; 4 hours.</p>
+                </div>
+
+                <div class="contact-methods">
+                    <div class="contact-method-card">
+                        <div class="contact-method-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="contact-method-text">
+                            <h5>EMAIL DIRECTPOINT</h5>
+                            <p>riteshp.devops1@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-method-card">
+                        <div class="contact-method-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="contact-method-text">
+                            <h5>NODE REGION</h5>
+                            <p>India, Asia-South1</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Glass Ticket Card -->
+            <div class="ticket-form-card">
+                <div id="ticket-form-wrapper">
+                    <div class="ticket-header-meta">
+                        <div>TICKET ID: <span class="ticket-id" id="ticket-id-val">#INC-89312</span></div>
+                        <div>SEVERITY: <span style="color: var(--accent-purple);" id="ticket-sev-lbl">P3 - Routine</span></div>
+                    </div>
+
+                    <form class="ticket-form" onsubmit="submitIncidentTicket(event)">
+                        <div class="form-group">
+                            <label for="contact-name">REPORTER ENDPOINT (YOUR NAME)</label>
+                            <input type="text" id="contact-name" class="form-input" placeholder="e.g. John Doe / Recruiter" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-email">REPLY GATEWAY (YOUR EMAIL)</label>
+                            <input type="email" id="contact-email" class="form-input" placeholder="e.g. hello@company.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-severity">SEVERITY PRIORITY</label>
+                            <select id="contact-severity" class="form-select" onchange="updateTicketSeverity(this.value)">
+                                <option value="P4">P4 - Virtual Coffee (Casual Chat)</option>
+                                <option value="P3" selected>P3 - Routine Project (Consultation)</option>
+                                <option value="P2">P2 - Major System Setup (Freelance/Contract)</option>
+                                <option value="P1">P1 - Critical Blocking Event (Job Opportunity)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-msg">INCIDENT DETAILS (MESSAGE)</label>
+                            <textarea id="contact-msg" class="form-textarea" rows="4" placeholder="Describe infrastructure details, project goals, or position parameters..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="ticket-btn" id="ticket-submit-btn">
+                            <i class="fa-solid fa-circle-nodes"></i> Dispatch Ticket
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Success Box -->
+                <div class="ticket-success-message" id="ticket-success">
+                    <div class="success-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h3 class="success-title">Incident Successfully Dispatched</h3>
+                    <p class="success-text">The payload has been written to the logs. I have received notification of <span class="ticket-id" id="success-ticket-id">#INC-89312</span> and will initiate contact shortly.</p>
+                    <button class="btn btn-secondary" onclick="resetTicketForm()">
+                        <i class="fa-solid fa-rotate-left"></i> Create New Ticket
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-top">
+            <a href="#home" class="logo">
+                <span class="bracket">[</span><span class="logo-text">RITESH</span><span class="slash">/</span><span>devops</span><span class="bracket">]</span>
+            </a>
+            
+            <div class="footer-socials">
+                <a href="https://github.com/riteshP777" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/ritesh-pawar-a9579b336/" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+                <a href="https://www.instagram.com/ritesh_p7777/" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="mailto:riteshp.devops1@gmail.com" class="footer-social-link" aria-label="Email">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-copy">
+                &copy; 2026 Ritesh Pawar. Built with <i class="fa-solid fa-heart footer-heart"></i> and automation.
+            </div>
+            <div class="footer-meta">
+                STACK: HTML5 / CSS3 / Vanilla JS / Uptime: 100%
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
